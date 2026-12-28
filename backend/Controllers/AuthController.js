@@ -1,7 +1,7 @@
 const User = require("../model/UserModel.js");
 const { createSecretToken } = require("../util/SecretToken");
 const bcrypt = require("bcryptjs");
-
+// import.meta.env
 module.exports.Signup = async (req, res, next) => {
   try {
     const { email, password, username, createdAt } = req.body;
