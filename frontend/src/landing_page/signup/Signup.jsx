@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
-const API_URL = process.env.VITE_API_URL;
-const DASHBOARD_URL = process.env.VITE_DASHBOARD_URL;
+const API_URL = import.meta.env.VITE_API_URL;
+const DASHBOARD_URL = import.meta.env.VITE_DASHBOARD_URL;
 
 const Signup = () => {
   const navigate = useNavigate();

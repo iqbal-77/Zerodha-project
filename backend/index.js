@@ -7,13 +7,13 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser")
 const axios = require("axios");
 
-const PORT = process.env.PORT || 3002;
-const uri = process.env.MONGODB_URL;
+const PORT = import.meta.env.PORT || 3002;
+const uri = import.meta.env.MONGODB_URL;
 const authRoute = require("./Routes/AuthRoute.js");
 
 const allowedOrigins = [
-    process.env.FRONTEND_URL,
-  process.env.DASHBOARD_URL,
+    import.meta.env.FRONTEND_URL,
+  import.meta.env.DASHBOARD_URL,
   "http://localhost:3000",
 ];
 
