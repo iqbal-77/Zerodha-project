@@ -1,0 +1,18 @@
+
+.nav-link{
+    margin-left: 25px;
+}
+
+#supportHero{
+    background-color: cornflowerblue;
+    color: #fff;
+}
+#supportWrapper{
+    display: flex;
+    justify-content: space-between;
+    margin: 0 150px;
+}
+#supportLink{
+    color: #fff;
+    padding-right: 10px;
+}
