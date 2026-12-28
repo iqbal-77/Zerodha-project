@@ -11,21 +11,22 @@ const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGODB_URL;
 const authRoute = require("./Routes/AuthRoute.js");
 
+
+
 const allowedOrigins = [
     process.env.FRONTEND_URL,
     process.env.DASHBOARD_URL,
   "http://localhost:3000",
 ];
 
-app.use(cors({
+const corsOptions = {
   origin: allowedOrigins,
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"]
-}));
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
 
-
-
+app.options(/.*/, cors(corsOptions));
 app.use(cookieParser());
 app.use(express.json());
 
