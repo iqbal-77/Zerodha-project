@@ -12,8 +12,9 @@ const uri = process.env.MONGODB_URL;
 const authRoute = require("./Routes/AuthRoute.js");
 
 const allowedOrigins = [
-  "https://zerodha-clone-u5bl.vercel.app/",
-  "https://zerodha-clone-9ncx.vercel.app"
+    process.env.FRONTEND_URL,
+  process.env.DASHBOARD_URL,
+  "http://localhost:3000",
 ];
 
 app.use(cors({

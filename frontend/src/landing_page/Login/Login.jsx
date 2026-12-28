@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
+const API_URL = process.env.VITE_API_URL;
+const DASHBOARD_URL = process.env.VITE_DASHBOARD_URL;
 
 const Login = () => {
   const navigate = useNavigate();
@@ -31,7 +33,7 @@ const Login = () => {
     e.preventDefault();
     try {
       const { data } = await axios.post(
-        "https://zerodha-clone-5f8e.vercel.app/login",
+        `${API_URL}/login`,
         {
           ...inputValue,
         },
@@ -42,7 +44,7 @@ const Login = () => {
       if (success) {
         handleSuccess(message);
         setTimeout(() => {
-          window.location.href = "https://zerodha-clone-9ncx.vercel.app/";
+          window.location.href = `${DASHBOARD_URL}`;
         }, 1000);
       } else {
         handleError(message);

@@ -2,18 +2,16 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 // import { positions } from "../data/data";
-
+const API_URL = process.env.VITE_API_URL;
 const Positions = () => {
   let [allPositions, setAllPositions] = useState([]);
 
   useEffect(() => {
-    axios
-      .get("https://zerodha-clone-5f8e.vercel.app/allPositions")
-      .then((res) => {
-        console.log(res.data);
-        console.log(res.data.allPositions);
-        setAllPositions(res.data.allPositions);
-      });
+    axios.get(`${API_URL}/allPositions`).then((res) => {
+      console.log(res.data);
+      console.log(res.data.allPositions);
+      setAllPositions(res.data.allPositions);
+    });
   }, []);
 
   return (

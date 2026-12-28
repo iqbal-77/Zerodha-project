@@ -1,18 +1,16 @@
 import React, { useState, useEffect } from "react";
 import axios, { all } from "axios";
 import { VerticalGraph } from "./VerticalGraph";
-
+const API_URL = process.env.VITE_API_URL;
 const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
   useEffect(() => {
-    axios
-      .get("https://zerodha-clone-5f8e.vercel.app/allHoldings")
-      .then((res) => {
-        console.log(res.data);
-        console.log(res.data.allHoldings);
-        setAllHoldings(res.data.allHoldings);
-      });
+    axios.get(`${API_URL}/allHoldings`).then((res) => {
+      console.log(res.data);
+      console.log(res.data.allHoldings);
+      setAllHoldings(res.data.allHoldings);
+    });
   }, []);
 
   const labels = allHoldings.map((holdings) => holdings["name"]);

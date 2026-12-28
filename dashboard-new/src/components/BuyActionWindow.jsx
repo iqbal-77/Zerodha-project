@@ -6,6 +6,7 @@ import axios from "axios";
 import GeneralContext from "./GeneralContext";
 
 import "./BuyActionWindow.css";
+const API_URL = process.env.VITE_API_URL;
 
 const BuyActionWindow = ({ uid }) => {
   const { closeBuyWindow } = useContext(GeneralContext);
@@ -15,7 +16,8 @@ const BuyActionWindow = ({ uid }) => {
 
   const handleBuyClick = async () => {
     let response = axios.post(
-      "https://zerodha-clone-5f8e.vercel.app/newOrder",
+      `${API_URL}/newOrder`,
+      // "https://zerodha-clone-5f8e.vercel.app/newOrder",
       {
         name: uid,
         qty: stockQty,
